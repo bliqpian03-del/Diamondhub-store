@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4df">
+  <meta name="description" content="RobuBo — toko gift card dan layanan Robux dengan tampilan cute, simpel, dan ramah.">
+  <title>RobuBo — Top Up Robux Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cream:#fff7e9;--cream-2:#ffefd4;--paper:#fffdf8;--brown:#5a2b16;
+      --brown-2:#7b421f;--orange:#ed941c;--orange-2:#d97706;--gold:#f6c64d;
+      --muted:#8b6b55;--line:#f1d8b5;--shadow:0 12px 30px rgba(112,66,25,.10);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--brown);font-family:"Nunito",system-ui,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .wrap{width:min(1120px,92%);margin-inline:auto}
+    .top-note{background:#ffe8bd;border-bottom:1px solid #f3d39f;text-align:center;padding:8px 12px;color:#754019;font-size:.82rem;font-weight:800}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,250,240,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:10px;font-family:"Baloo 2",sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+    .brand-mark{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#ffe5a8,#f5ad37);border:2px solid #e8a64b;box-shadow:inset 0 2px #fff8df;font-size:1.8rem}
+    .brand span:last-child{color:#e58b16}
+    .nav-links{display:flex;align-items:center;gap:8px}
+    .nav-links a{padding:10px 15px;border-radius:99px;font-weight:800;font-size:.93rem}
+    .nav-links a:hover,.nav-links a.active{background:#ffe7bd;color:#9b4d13}
+    .nav-cta{background:var(--orange);color:white;padding:12px 18px;border-radius:99px;font-weight:900;box-shadow:0 5px 0 #c87516}
+    .menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:13px;padding:9px 12px;color:var(--brown);font-size:1.2rem}
+    .hero{padding:54px 0 28px;position:relative;overflow:hidden}
+    .hero-panel{position:relative;isolation:isolate;overflow:hidden;border:2px solid #f1d5aa;border-radius:34px;background:linear-gradient(120deg,#fffaf0 0%,#ffedcf 58%,#ffe2b2 100%);padding:54px clamp(22px,5vw,64px);box-shadow:var(--shadow);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px}
+    .hero-panel:before,.hero-panel:after{content:"";position:absolute;z-index:-1;border-radius:50%;background:rgba(255,255,255,.55)}
+    .hero-panel:before{width:260px;height:260px;right:23%;top:-170px}
+    .hero-panel:after{width:220px;height:220px;left:-130px;bottom:-150px}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;background:#ffdfa4;border:1px solid #f4ca7e;border-radius:99px;font-weight:900;color:#925017;font-size:.84rem}
+    h1,h2,h3,.amount{font-family:"Baloo 2",sans-serif}
+    h1{font-size:clamp(2.7rem,6vw,4.7rem);line-height:.98;letter-spacing:-.045em;margin:17px 0 12px;color:#633017}
+    h1 em{font-style:normal;color:#e68b13}
+    .hero-copy p{max-width:540px;color:#805c43;font-size:1.08rem;line-height:1.7;margin:0}
+    .hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .btn{border:0;display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:13px 21px;border-radius:99px;background:linear-gradient(180deg,#f5a52d,#df7d10);color:white;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #bd6810,0 8px 18px rgba(194,112,20,.18);transition:transform .15s,filter .15s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .btn.secondary{background:#fffaf0;color:#87451c;border:1px solid #edcf9f;box-shadow:0 4px 0 #e6c89b}
+    .mascot-wrap{min-height:270px;display:grid;place-items:center;position:relative}
+    .mascot{width:min(300px,85%);aspect-ratio:1;border-radius:46% 46% 42% 42%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 35% 25%,#fff 0 13%,#fff8e9 14% 65%,#f3d8b0 100%);border:7px solid #75401f;box-shadow:inset 0 -10px 0 #edcfaa,0 14px 0 rgba(112,66,25,.10);font-size:8rem}
+    .mascot:before,.mascot:after{content:"";position:absolute;top:-27px;width:82px;height:95px;background:#fff3df;border:7px solid #75401f;z-index:-1}
+    .mascot:before{left:20px;transform:rotate(-23deg);border-radius:80% 20% 20% 20%}
+    .mascot:after{right:20px;transform:rotate(23deg);border-radius:20% 80% 20% 20%}
+    .mascot-caption{position:absolute;bottom:3px;right:4%;background:#fff9ed;border:2px solid #f0d3a7;border-radius:18px;padding:10px 15px;font-weight:900;box-shadow:var(--shadow);transform:rotate(-5deg)}
+    .spark{position:absolute;color:#e9a321;font-size:2rem}
+    .spark.one{top:16px;left:8%}.spark.two{right:7%;top:42px}.spark.three{bottom:20px;left:8%}
+    .benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 auto 28px}
+    .benefit{display:flex;align-items:center;gap:12px;padding:16px;background:#fffaf0;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 16px rgba(112,66,25,.05)}
+    .benefit-icon{width:43px;height:43px;flex:0 0 43px;border-radius:14px;background:#ffedc9;display:grid;place-items:center;font-size:1.4rem}
+    .benefit strong{display:block;font-size:.94rem}.benefit small{display:block;color:var(--muted);font-size:.78rem;line-height:1.35;margin-top:2px}
+    section{padding:28px 0 54px}
+    .section-head{text-align:center;margin-bottom:25px}
+    h2{font-size:2.1rem;line-height:1.1;margin:0 0 6px}
+    .section-head p{margin:0;color:var(--muted)}
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .product{position:relative;background:var(--paper);border:2px solid #f0d9b8;border-radius:25px;padding:23px;text-align:center;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+    .product:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(112,66,25,.13)}
+    .product-art{height:104px;display:grid;place-items:center;font-size:4.2rem;text-shadow:0 5px 0 #f4d18b}
+    .amount{font-size:1.65rem;font-weight:800;line-height:1.1}
+    .tagline{color:var(--muted);font-size:.88rem;margin:4px 0 12px}
+    .price{font-size:1.12rem;color:#d7790d;font-weight:1000;margin-bottom:17px}
+    .product .btn{width:100%;padding:11px 16px}
+    .popular{position:absolute;top:12px;right:12px;background:#f5c44c;color:#744015;border-radius:99px;padding:5px 10px;font-size:.73rem;font-weight:1000}
+    .order-layout{display:grid;grid-template-columns:1fr .78fr;gap:20px;align-items:start}
+    .panel{background:var(--paper);border:2px solid #f0d9b8;border-radius:25px;padding:25px;box-shadow:var(--shadow)}
+    form{display:grid;gap:15px}.field{display:grid;gap:7px}
+    label{font-weight:900;font-size:.92rem}
+    input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid #e8d2b3;border-radius:13px;background:#fff;color:var(--brown);font:inherit}
+    input:focus,select:focus,textarea:focus{outline:3px solid #ffe2aa;border-color:#e8a13c}
+    .hint{font-size:.82rem;color:var(--muted);line-height:1.55}
+    .panel h3{font-size:1.45rem;margin:0 0 12px}
+    .steps{padding:0;margin:0;list-style:none;display:grid;gap:14px}
+    .steps li{display:flex;gap:11px;align-items:flex-start;color:#76543d;line-height:1.5}
+    .step-num{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;background:#ffebc6;color:#9b571d;font-weight:1000}
+    .notice{background:#fff1d9;border:1px solid #f2d19b;color:#80501e;border-radius:15px;padding:14px;font-size:.84rem;line-height:1.55;margin-top:18px}
+    .faq{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    details{background:#fffaf0;border:1px solid var(--line);border-radius:17px;padding:16px 18px}
+    summary{font-weight:900;cursor:pointer}
+    details p{color:var(--muted);line-height:1.6;margin-bottom:0}
+    footer{background:#5a2b16;color:#fff1d9;padding:28px 0;margin-top:25px}
+    .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    .foot small{color:#e9c7a3}
+    @media(max-width:820px){
+      .hero-panel{grid-template-columns:1fr;text-align:center;padding:40px 25px 28px}
+      .hero-copy p{margin:auto}.hero-actions{justify-content:center}.mascot-wrap{min-height:240px}
+      .benefits{grid-template-columns:repeat(2,1fr)}
+      .order-layout{grid-template-columns:1fr}
+    }
+    @media(max-width:620px){
+      .nav{min-height:66px}.brand{font-size:1.55rem}.brand-mark{width:42px;height:42px}
+      .menu-btn{display:block}.nav-links{display:none;position:absolute;top:66px;left:4%;right:4%;padding:12px;background:#fffaf0;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}
+      .nav-links.open{display:flex}.nav-links a{text-align:center}
+      .nav-cta{display:none}.hero{padding-top:25px}.hero-panel{border-radius:25px}
+      h1{font-size:3rem}.mascot{width:220px;font-size:6rem}.mascot-wrap{min-height:220px}
+      .benefits{gap:8px}.benefit{padding:11px;gap:8px}.benefit-icon{width:36px;height:36px;flex-basis:36px;font-size:1.15rem}
+      .benefit strong{font-size:.82rem}.benefit small{font-size:.7rem}
+      .products{grid-template-columns:1fr}.product{padding:19px}
+      .faq{grid-template-columns:1fr}section{padding:22px 0 38px}
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note">✨ Selamat datang di RobuBo — toko digital dengan pengalaman belanja yang simpel!</div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="RobuBo Home"><span class="brand-mark">🐱</span><span>Robu<span>Bo</span></span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a class="active" href="#home">⌂ Home</a>
+        <a href="#paket">◇ Paket Robux</a>
+        <a href="#panduan">▤ Panduan</a>
+        <a href="#faq">ⓘ FAQ</a>
+      </nav>
+      <a class="nav-cta" href="#paket">🛒 Belanja Sekarang</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-panel">
+        <div class="hero-copy">
+          <span class="eyebrow">✦ CUTE • SIMPLE • TERPERCAYA</span>
+          <h1>Top Up Robux<br>di <em>RobuBo!</em></h1>
+          <p>Pilih paket favoritmu dengan mudah. RobuBo membantu proses pemesanan yang jelas, ramah, dan praktis.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#paket">🛒 Beli Robux Sekarang <span>›</span></a>
+            <a class="btn secondary" href="#panduan">Lihat Panduan</a>
+          </div>
+        </div>
+        <div class="mascot-wrap" aria-label="Maskot kucing RobuBo">
+          <span class="spark one">✦</span><span class="spark two">✧</span><span class="spark three">✦</span>
+          <div class="mascot" aria-hidden="true">🐱</div>
+          <div class="mascot-caption">🎧 RobuBo Store</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap benefits" aria-label="Keunggulan RobuBo">
+      <div class="benefit"><span class="benefit-icon">⚡</span><div><strong>Proses Praktis</strong><small>Pemesanan mudah dan jelas</small></div></div>
+      <div class="benefit"><span class="benefit-icon">🛡️</span><div><strong>Transaksi Aman</strong><small>Gunakan metode resmi</small></div></div>
+      <div class="benefit"><span class="benefit-icon">🎧</span><div><strong>CS Responsif</strong><small>Siap membantu pesanan</small></div></div>
+      <div class="benefit"><span class="benefit-icon">🏷️</span><div><strong>Harga Jelas</strong><small>Periksa harga sebelum pesan</small></div></div>
+    </div>
+
+    <section class="wrap" id="paket">
+      <div class="section-head"><h2>✦ Pilih Paket Robux Favoritmu ✦</h2><p>Pilih paket untuk mengisi formulir pemesanan.</p></div>
+      <div class="products" id="packageGrid"></div>
+      <p class="hint" style="text-align:center;margin-top:16px">Harga yang tampil merupakan harga contoh dari konfigurasi website. Pastikan harga dan ketersediaan sudah benar sebelum menerima pesanan.</p>
+    </section>
+
+    <section class="wrap" id="panduan">
+      <div class="section-head"><h2>🧡 Cara Memesan</h2><p>Ikuti langkah sederhana berikut untuk mengirim permintaan pesanan.</p></div>
+      <div class="order-layout">
+        <div class="panel">
+          <form id="orderForm">
+            <div class="field"><label for="robloxUser">Username Roblox</label><input id="robloxUser" name="robloxUser" required maxlength="30" autocomplete="off" placeholder="Masukkan username Roblox"><span class="hint">Jangan masukkan password, cookie, atau kode verifikasi akun.</span></div>
+            <div class="field"><label for="package">Pilih paket</label><select id="package" name="package" required></select></div>
+            <div class="field"><label for="method">Metode / catatan pengiriman</label><select id="method" name="method" required><option value="Metode resmi Roblox (konfirmasi via WhatsApp)">Metode resmi Roblox (konfirmasi via WhatsApp)</option><option value="Gift card Roblox">Gift card Roblox</option><option value="Tanyakan metode yang tersedia">Tanyakan metode yang tersedia</option></select></div>
+            <div class="field"><label for="notes">Catatan (opsional)</label><textarea id="notes" name="notes" rows="3" maxlength="300" placeholder="Tulis catatan tambahan..."></textarea></div>
+            <button class="btn" type="submit">Kirim Pesanan via WhatsApp ↗</button>
+            <p class="hint">Tombol ini membuka WhatsApp dengan ringkasan pesanan. Pembayaran dan pemrosesan belum otomatis.</p>
+          </form>
+        </div>
+        <aside class="panel">
+          <h3>Alur pemesanan</h3>
+          <ol class="steps">
+            <li><span class="step-num">1</span><span>Pilih paket Robux yang kamu inginkan.</span></li>
+            <li><span class="step-num">2</span><span>Isi username Roblox dengan benar.</span></li>
+            <li><span class="step-num">3</span><span>Kirim ringkasan pesanan ke WhatsApp RobuBo.</span></li>
+            <li><span class="step-num">4</span><span>Konfirmasi harga, ketersediaan, dan metode resmi sebelum membayar.</span></li>
+          </ol>
+          <div class="notice"><strong>🔒 Keamanan akun:</strong> RobuBo tidak meminta password, cookie, atau kode OTP Roblox. Gunakan hanya metode pembelian atau pemberian Robux yang diizinkan Roblox. Jangan membayar sebelum detail transaksi dikonfirmasi.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap" id="faq">
+      <div class="section-head"><h2>❔ Pertanyaan Umum</h2><p>Informasi singkat sebelum kamu memesan.</p></div>
+      <div class="faq">
+        <details><summary>Bagaimana cara memesan?</summary><p>Pilih paket, isi username dan detail yang diminta, lalu tekan tombol WhatsApp untuk mengirim ringkasan pesanan.</p></details>
+        <details><summary>Apakah pembayaran otomatis?</summary><p>Belum. Saat ini website hanya mengirim ringkasan pesanan melalui WhatsApp. Pembayaran otomatis memerlukan integrasi payment gateway dan backend.</p></details>
+        <details><summary>Apakah saya perlu memberikan password?</summary><p>Tidak. Jangan pernah memberikan password, cookie, atau kode OTP Roblox kepada siapa pun.</p></details>
+        <details><summary>Apakah harga selalu tersedia?</summary><p>Harga dan ketersediaan perlu dikonfirmasi sebelum pembayaran. Harga contoh pada website harus diperbarui oleh admin.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot"><div><strong style="font-family:'Baloo 2',sans-serif;font-size:1.4rem">🐱 RobuBo</strong><br><small>Top Up Robux Store</small></div><small>© <span id="year"></span> RobuBo. Dibuat dengan ♡</small></div>
+  </footer>
+
+  <script>
+    // Harga di bawah masih mengikuti data contoh dari website lama.
+    // Periksa dan ubah sebelum website dipublikasikan.
+    const PACKAGES = [
+      { id: "100 Robux", price: "Rp15.000", label: "Paket Pemula", icon: "🪙" },
+      { id: "200 Robux", price: "Rp30.000", label: "Paket Hemat", icon: "🪙" },
+      { id: "400 Robux", price: "Rp55.000", label: "Paket Populer", icon: "💰", popular: true },
+      { id: "800 Robux", price: "Rp105.000", label: "Paket Favorit", icon: "💰" },
+      { id: "1.000 Robux", price: "Rp130.000", label: "Paket Besar", icon: "🪙" },
+      { id: "2.000 Robux", price: "Rp250.000", label: "Paket Maksimal", icon: "💰" }
+    ];
+
+    // Nomor WhatsApp tujuan, format internasional tanpa + atau spasi.
+    const WHATSAPP_NUMBER = "6282314060800";
+
+    const grid = document.getElementById("packageGrid");
+    const select = document.getElementById("package");
+
+    PACKAGES.forEach((item, index) => {
+      const card = document.createElement("article");
+      card.className = "product";
+      card.innerHTML = `
+        ${item.popular ? '<span class="popular">★ POPULER</span>' : ''}
+        <div class="product-art" aria-hidden="true">${item.icon}</div>
+        <div class="amount">${item.id}</div>
+        <div class="tagline">${item.label}</div>
+        <div class="price">${item.price}</div>
+        <button class="btn" type="button" data-index="${index}">Pilih Paket ›</button>
+      `;
+      grid.appendChild(card);
+
+      const option = document.createElement("option");
+      option.value = String(index);
+      option.textContent = `${item.id} — ${item.price}`;
+      select.appendChild(option);
+    });
+
+    grid.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-index]");
+      if (!button) return;
+      select.value = button.dataset.index;
+      document.getElementById("panduan").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const username = document.getElementById("robloxUser").value.trim();
+      const selected = PACKAGES[Number(select.value)];
+      const method = document.getElementById("method").value;
+      const notes = document.getElementById("notes").value.trim() || "-";
+      if (!username || !selected) return;
+
+      const message = [
+        "Halo RobuBo, saya ingin bertanya/memesan Robux.",
+        "",
+        `Username Roblox: ${username}`,
+        `Paket: ${selected.id}`,
+        `Harga tertera: ${selected.price} (mohon konfirmasi)`,
+        `Metode: ${method}`,
+        `Catatan: ${notes}`,
+        "",
+        "Mohon konfirmasi ketersediaan dan cara transaksi yang resmi. Terima kasih."
+      ].join("\\n");
+
+      window.open(
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+    });
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
